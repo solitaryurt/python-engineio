@@ -40,6 +40,9 @@ class AsyncSocket(base_socket.BaseSocket):
                                 else '<binary>')
         if pkt.packet_type == packet.PONG:
             self.schedule_ping()
+            self.server.logger.info('pong handler registered: %s', 'pong' in self.server.handlers)
+            await self.server._trigger_event(
+                'pong', self.sid, run_async=self.server.async_handlers)
         elif pkt.packet_type == packet.MESSAGE:
             await self.server._trigger_event(
                 'message', self.sid, pkt.data,

@@ -124,6 +124,9 @@ class TestSocket:
         s.schedule_ping = mock.MagicMock()
         await s.receive(packet.Packet(packet.PONG, data='abc'))
         s.schedule_ping.assert_called_once_with()
+        mock_server._trigger_event.assert_awaited_once_with(
+            'pong', 'sid', run_async=False
+        )
 
     async def test_message_sync_handler(self):
         mock_server = self._get_mock_server()

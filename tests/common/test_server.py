@@ -283,9 +283,11 @@ class TestServer:
             pass
 
         s.on('disconnect', foo)
+        s.on('pong', foo)
 
         assert s.handlers['connect'] == foo
         assert s.handlers['disconnect'] == foo
+        assert s.handlers['pong'] == foo
 
     def test_on_event_invalid(self):
         s = server.Server()

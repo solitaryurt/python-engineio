@@ -14,7 +14,7 @@ default_logger = logging.getLogger('engineio.server')
 
 class BaseServer:
     compression_methods = ['gzip', 'deflate']
-    event_names = ['connect', 'disconnect', 'message']
+    event_names = ['connect', 'disconnect', 'message', 'pong']
     valid_transports = ['polling', 'websocket']
     _default_monitor_clients = True
     sequence_number = 0
@@ -120,8 +120,8 @@ class BaseServer:
     def on(self, event, handler=None):
         """Register an event handler.
 
-        :param event: The event name. Can be ``'connect'``, ``'message'`` or
-                      ``'disconnect'``.
+        :param event: The event name. Can be ``'connect'``, ``'message'``,
+                      ``'disconnect'`` or ``'pong'``.
         :param handler: The function that should be invoked to handle the
                         event. When this parameter is not given, the method
                         acts as a decorator for the handler function.
@@ -146,7 +146,8 @@ class BaseServer:
         WSGI environment as a second argument, and can return ``False`` to
         reject the connection. The ``'message'`` handler receives the message
         payload as a second argument. The ``'disconnect'`` handler does not
-        take a second argument.
+        take a second argument. The ``'pong'`` handler does not take a second
+        argument.
         """
         if event not in self.event_names:
             raise ValueError('Invalid event')
